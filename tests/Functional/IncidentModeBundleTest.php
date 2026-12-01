@@ -26,7 +26,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\Messenger\Stamp\DelayStamp;
-use Symfony\Component\Messenger\Transport\InMemory\InMemoryTransport;
+use Symfony\Component\Scheduler\Schedule;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Contracts\Translation\LocaleAwareInterface;
 
@@ -217,8 +217,17 @@ final class IncidentModeBundleTest extends WebTestCase
         self::assertCount(0, $crawler->filter('a[rel=next]'));
         self::assertSame('In force or awaiting its lifting', $crawler->filter('tbody tr td')->eq(3)->text());
 
-        $crawler = $this->client->request('GET', '/admin/incidents/?page=0', server: self::ADMIN);
-        self::assertCount(2, $crawler->filter('tbody tr'));
+        foreach (['0', 'abc', '-3', '', '[]=2'] as $page) {
+            $crawler = $this->client->request('GET', '/admin/incidents/?page'.('[' === ($page[0] ?? '') ? $page : '='.$page), server: self::ADMIN);
+            self::assertResponseIsSuccessful('not a page, the first: '.$page);
+            self::assertSame(['Read only', 'Suspend invitations'], $crawler->filter('tbody tr td:first-child')->each(static fn (Crawler $node): string => $node->text()));
+        }
+
+        foreach (['99999', '99999999999999999999'] as $page) {
+            $crawler = $this->client->request('GET', '/admin/incidents/?page='.$page, server: self::ADMIN);
+            self::assertResponseIsSuccessful('a page past the last lists nothing: '.$page);
+            self::assertCount(0, $crawler->filter('tbody tr td:first-child'));
+        }
     }
 
     public function testAControllerIsRefusedWhileWhatItDoesIsSuspended(): void
@@ -338,9 +347,8 @@ final class IncidentModeBundleTest extends WebTestCase
     {
         $activation = $this->incidents()->start('suspend-signups', Duration::ofHours(2), Actor::of('admin-7'));
 
-        $transport = self::getContainer()->get('messenger.transport.async');
-        $this->assertInstanceOf(InMemoryTransport::class, $transport);
-        $sent = $transport->getSent();
+        self::assertQueuedMessageCount(1, 'async', LiftIncident::class);
+        $sent = self::getQueuedMessages('async');
         self::assertCount(1, $sent);
         self::assertEquals(new LiftIncident($activation->id), $sent[0]->getMessage());
         self::assertSame(7_200_000, $sent[0]->last(DelayStamp::class)?->getDelay());
@@ -349,7 +357,12 @@ final class IncidentModeBundleTest extends WebTestCase
     public function testTheRecurringSweepIsAScheduleOfItsOwn(): void
     {
         self::assertTrue(self::getContainer()->has('messenger.transport.scheduler_incident_mode'));
-        self::assertInstanceOf(IncidentSchedule::class, self::getContainer()->get(IncidentSchedule::class));
+        // The options of scheduler.schedules decorate the provider with the schedule it gives, made stateful.
+        $schedule = self::getContainer()->get(IncidentSchedule::class);
+        self::assertInstanceOf(Schedule::class, $schedule);
+        self::assertNotNull($schedule->getState());
+        self::assertTrue($schedule->shouldProcessOnlyLastMissedRun());
+        self::assertCount(1, $schedule->getRecurringMessages());
     }
 
     public function testTheShadcnKitDrawsTheSamePages(): void
