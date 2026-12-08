@@ -1,8 +1,18 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/incident-mode-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.4-alpha - 2026-12-08
+
+### Changed
+
+- The pages that extend and lift an incident take its identifier as `phil/incident-mode` 0.2.1 gives it, a UUID
+  (`Requirement::UUID` of the Routing component), as well as the 32 hexadecimal characters of an incident started
+  before; `phil:incident:extend` and `phil:incident:lift` describe their argument as a UUID.
 
 ## 0.1.3-alpha - 2026-12-01
 
