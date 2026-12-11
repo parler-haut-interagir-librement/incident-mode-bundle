@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=c63434baf9d1dfe894741817b6e7dbc9884607b70918e866640039d18cea5adc -->
+<!-- phil-dev source-sha256=6e67b483104fcd418064ac04f8ed40378628f81e043b276ad1a08a05e9a02bf0 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,17 @@ Tous les changements notables de `phil/incident-mode-bundle` sont consignés dan
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.5-alpha - 2026-12-11
 
-La prochaine version est la 0.1.4-alpha.
+### Sécurité
+
+- Exige Symfony UX 3.9 (`symfony/ux-toolkit`, `symfony/ux-twig-component`), pour son durcissement des requêtes
+  auxquelles les composants répondent ; les versions antérieures ne sont plus acceptées.
+
+## 0.1.4-alpha - 2026-12-08
+
+### Sécurité
+
 
 ### Modifié
 
