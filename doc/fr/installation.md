@@ -1,11 +1,11 @@
-<!-- phil-dev source-sha256=25cc64029b8d5e3ede88a405d6fa84b2b6c385f6d9432ef5d00cad7a397a1df4 -->
+<!-- phil-dev source-sha256=dd4b832c91684a3b1596ebc98cbea0391c41275189f5034773bde9534f251751 -->
 # Installation
 
 ```sh
 composer require phil/incident-mode-bundle
 ```
 
-Le bundle a besoin de PHP 8.5 ou d'une version plus récente avec `ext-intl`, de Symfony 8.2 ou d'une version plus
+Le bundle a besoin de PHP 8.5 ou d'une version plus récente avec `ext-intl`, de Symfony 8.2.2 ou d'une version plus
 récente, de Doctrine DBAL 4.5, de Twig avec les composants Twig de Symfony UX, et de `phil/incident-mode` 0.2. Symfony
 Flex enregistre le bundle et copie sa recette : la configuration dans `config/packages/phil_incident_mode.yaml` et les
 routes dans `config/routes/phil_incident_mode.yaml`. Sans Flex, enregistrez-le :
@@ -27,7 +27,7 @@ Le bundle utilise ces paquets lorsqu'ils sont installés :
 | `symfony/form` | L'option `suspended_during` des formulaires |
 | `symfony/messenger` | Le message différé qui lève chaque incident à sa fin |
 | `symfony/scheduler` | Le balayage récurrent pour les messages qu'un transport a perdus |
-| `phil/ux-kit`, ou le kit Shadcn de Symfony UX Toolkit avec `phil/ux-kit-shadcn` | Les recettes que dessinent les pages |
+| `phil/ux-kit-bundle`, ou le kit Shadcn de Symfony UX Toolkit avec `phil/ux-kit-shadcn` | Les recettes que dessinent les pages |
 | `phil/audit-bundle` | Chaque début, prolongation et levée écrit dans sa piste |
 | `phil/privacy-bundle` | Les incidents d'un membre dans l'export et l'effacement de ses données |
 
@@ -67,7 +67,7 @@ Installez-les depuis le kit PHIL UX, ou depuis le kit Shadcn de Symfony UX Toolk
 
 ```sh
 for recipe in alert badge button field input native-select table textarea; do
-    php bin/console ux:install "$recipe" --kit=github.com/parler-haut-interagir-librement/ux-kit
+    php bin/console ux:install "$recipe" --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 done
 ```
 
