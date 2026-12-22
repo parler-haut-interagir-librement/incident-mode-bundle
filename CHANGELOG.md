@@ -6,6 +6,30 @@ All notable changes to `phil/incident-mode-bundle` will be documented in this fi
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-22
+
+### Changed
+
+- **Break.** The pages draw the `Select` recipe of `phil/ux-kit-bundle` where they drew `NativeSelect`, which the kit
+  merged into it: install `select` in place of `native-select`. The control is the same `select`, under the `data-slot`
+  `select`, its options under `select-option`.
+- The development requirements take `phil/audit-bundle` 0.4, the minor version published on 2026-12-18, and no earlier
+  one.
+- The pages follow the new `Button` and `Alert` of `phil/ux-kit-bundle`: the buttons that start or lift an incident
+  and the alerts are in `danger`; the refusal and the administration alerts, rendered with the page, take no live role,
+  and the notice keeps `role="status"`, as a page may load it later.
+
+### Removed
+
+- The Shadcn kit is no longer supported: `phil/ux-kit-shadcn` leaves the suggestions, and the pages are drawn and
+  tested with `phil/ux-kit-bundle` only.
+
+### Security
+
+- Requires `twig/twig` 3.32.1: the security release of Twig of 2026-12-21 fixes the advisories on the earlier versions,
+  which are no longer accepted. The advisories fixed: `CVE-2026-156287` (high), `CVE-2026-156288`, `CVE-2026-156285` and
+  `CVE-2026-156286`.
+
 ## 0.1.7-alpha - 2026-12-18
 
 ### Changed

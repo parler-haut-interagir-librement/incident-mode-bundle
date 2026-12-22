@@ -40,12 +40,12 @@
         "symfony/translation-contracts": "^3.8",
         "symfony/ux-twig-component": "^3.9.1",
         "twig/intl-extra": "^3.31",
-        "twig/twig": "^3.31.1"
+        "twig/twig": "^3.32.1"
     },
     "require-dev": {
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/orm": "^3.8",
-        "phil/audit-bundle": "^0.3@dev",
+        "phil/audit-bundle": "^0.4@dev",
         "phil/privacy-bundle": "^0.6@dev",
         "phil/ux-kit-bundle": ">=0.5.0-alpha <1.0",
         "phpunit/phpunit": "^13.4",
@@ -61,9 +61,7 @@
         "symfony/messenger": "^8.2",
         "symfony/options-resolver": "^8.2",
         "symfony/scheduler": "^8.2",
-        "symfony/twig-bundle": "^8.2",
-        "symfony/ux-toolkit": "^3.9.1",
-        "twig/html-extra": "^3.31.1"
+        "symfony/twig-bundle": "^8.2"
     },
     "conflict": {
         "symfony/form": "<8.2.2"
@@ -72,8 +70,7 @@
         "doctrine/orm": "To add the table of the incidents to the schema the ORM generates, so that doctrine:migrations:diff writes its migration",
         "phil/audit-bundle": "To write every start, extension and lifting to its tamper-evident trail",
         "phil/privacy-bundle": "For the incidents a member started or lifted in the export and the erasure of their data",
-        "phil/ux-kit-bundle": "For the recipes the pages draw — Alert, Badge, Button, Field, Input, NativeSelect, Table, Textarea —, through the Symfony UX Toolkit",
-        "phil/ux-kit-shadcn": "For the Tailwind look, with the same recipes of the Shadcn kit of the Symfony UX Toolkit",
+        "phil/ux-kit-bundle": "For the recipes the pages draw — Alert, Badge, Button, Field, Input, Select, Table, Textarea —, through the Symfony UX Toolkit",
         "symfony/console": "For the commands that start, extend, lift and list the incidents",
         "symfony/form": "For the option suspended_during of the forms",
         "symfony/messenger": "To lift each incident at its end by a delayed message",
@@ -100,7 +97,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }

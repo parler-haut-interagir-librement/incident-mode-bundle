@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=27c5edfeb20f70e54bc9b0b7222adb4934d0437e300e31554f4496dee7f9012e -->
+<!-- phil-dev source-sha256=fdf9f804cf4052ba4c1bb76dfaa46b0e73dc1ace69064702d53c791871daf204 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,30 @@
 Tous les changements notables de `phil/incident-mode-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-22
+
+### Modifié
+
+- **Rupture.** Les pages dessinent la recette `Select` de `phil/ux-kit-bundle` là où elles dessinaient
+  `NativeSelect`, que le kit y a fondue : installer `select` au lieu de `native-select`. Le contrôle est le même
+  `select`, sous le `data-slot` `select`, ses options sous `select-option`.
+- Les dépendances de développement prennent `phil/audit-bundle` 0.4, la version mineure publiée le 2026-12-18, et aucune
+  plus ancienne.
+- Les pages suivent les nouveaux `Button` et `Alert` de `phil/ux-kit-bundle` : les boutons qui lancent ou lèvent un
+  incident et les alertes sont en `danger` ; le refus et les alertes de l'administration, rendus avec la page, ne
+  prennent aucun rôle dynamique, et l'avis garde `role="status"`, puisqu'une page peut le charger plus tard.
+
+### Retiré
+
+- Le kit Shadcn n'est plus pris en charge : `phil/ux-kit-shadcn` quitte les suggestions, et les pages sont dessinées
+  et testées avec `phil/ux-kit-bundle` seul.
+
+### Sécurité
+
+- Exige `twig/twig` 3.32.1 : la version de sécurité de Twig du 2026-12-21 corrige les avis sur les versions antérieures,
+  qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé), `CVE-2026-156288`, `CVE-2026-156285` et
+  `CVE-2026-156286`.
 
 ## 0.1.7-alpha - 2026-12-18
 
