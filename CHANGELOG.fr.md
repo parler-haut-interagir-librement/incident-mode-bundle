@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=fdf9f804cf4052ba4c1bb76dfaa46b0e73dc1ace69064702d53c791871daf204 -->
+<!-- phil-dev source-sha256=fc533b4ea4c30edd61d2abac4887e7ea3f15f794099a9de3858919ff1480ac5f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,19 @@
 Tous les changements notables de `phil/incident-mode-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-26
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Sécurité
+
+- Refuse `phil/audit-bundle` avant la 0.4.2-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
 
 ## 0.2.0-alpha - 2026-12-22
 
