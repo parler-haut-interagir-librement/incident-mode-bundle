@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=fc533b4ea4c30edd61d2abac4887e7ea3f15f794099a9de3858919ff1480ac5f -->
+<!-- phil-dev source-sha256=4c42066614dcbb42ee84fa20458fb45a4bc1cfcbd7212b4dfd887c4ad866344c -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/incident-mode-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.2-alpha - 2027-01-01
+
+### Corrigé
+
+- Un numéro de page trop grand pour un entier dans l'adresse, `?page=99999999999999999999`, se lit de nouveau comme la
+  page la plus lointaine : le Serializer de Symfony 8.2.3 le refuse, et la première page s'affichait.
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/audit-bundle` 0.5, la version mineure qu'ouvre sa branche
+  principale, en plus de la 0.4.
 
 ## 0.2.1-alpha - 2026-12-26
 
